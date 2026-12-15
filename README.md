@@ -39,6 +39,12 @@ skipped. Bad input exits with code 2 and a one-line error (no traceback).
 
 ## Worked examples (behavior-level, not silicon-measured)
 
+Three runnable examples with inputs, exact commands, expected outputs, and
+measurement conventions: [docs/examples/](docs/examples/README.md) —
+[jitter integration](docs/examples/01-jitter-integration.md) ·
+[spur mask](docs/examples/02-spur-mask.md) ·
+[FoM](docs/examples/03-fom.md)
+
 Anchored to the companion ADPLL model (fc=800 kHz, PM~73 deg, ~111 fs, spur -48.9 dBc):
 [ai4icer/adpll-modeling](https://github.com/ai4icer/adpll-modeling) ·
 DOI [10.5281/zenodo.25221871](https://doi.org/10.5281/zenodo.25221871)
