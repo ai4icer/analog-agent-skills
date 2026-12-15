@@ -1,6 +1,69 @@
 # analog-agent-skills
 
-Agent skills and MCP tools for analog/PLL design checks: phase-noise to jitter, spur mask, ADPLL FoM.
+English | [简体中文](README.zh-CN.md)
 
-Agent skills and MCP tools for analog/PLL design checks. Initial skeleton with jitter, spur mask and FoM checkers.
+**Deterministic checkers for PLL/analog design review — CLI + MCP + Agent Skill.**
 
+Turn phase-noise plots and PLL specs into pass/fail verdicts your AI agent (or CI) can trust.
+
+> Why not just ask the LLM? Because jitter integration bands, SSB factors, and FoM conventions are exactly where prose math goes wrong. These checkers are units-aware, reproducible, and cite their formulas.
+
+## Quickstart (10 seconds)
+
+```bash
+pip install -e .
+aask pn2jitter --csv examples/pn_sample.csv --f-lo 1e4 --f-hi 1e7 --carrier 3.6e9
+aask spur-mask --csv examples/spurs_sample.csv --mask-dbc -50
+aask fom --jitter-fs 111 --power-mw 5
+```
+
+Sample verdict (actual output for `examples/pn_sample.csv`, trimmed):
+
+```json
+{"rms_jitter_fs": 64.02, "integrated_dbc": -59.79,
+ "band_hz": [10000.0, 10000000.0], "carrier_hz": 3600000000.0,
+ "assumptions": ["SSB L(f), factor 2 to phase variance", "log-log interpolation",
+                 "behavior-level, not silicon-measured"]}
+```
+
+CSV inputs are two numeric columns; `#` comments and a text header row are
+skipped. Bad input exits with code 2 and a one-line error (no traceback).
+
+## Checkers
+
+| Checker | Question it answers |
+|---|---|
+| `pn_to_jitter` | Phase-noise CSV -> RMS jitter (fs/UI), band always stated |
+| `spur_mask_check` | Spur table vs mask -> margins + worst spur + verdict |
+| `adpll_fom` | Jitter-power FoM with stated conventions |
+
+## Worked examples (behavior-level, not silicon-measured)
+
+Anchored to the companion ADPLL model (fc=800 kHz, PM~73 deg, ~111 fs, spur -48.9 dBc):
+[ai4icer/adpll-modeling](https://github.com/ai4icer/adpll-modeling) ·
+DOI [10.5281/zenodo.25221871](https://doi.org/10.5281/zenodo.25221871)
+
+![demo](docs/demo.png)
+
+## MCP server (zero dependencies)
+
+`aask-mcp` speaks MCP (JSON-RPC 2.0 over stdio) with no extra packages —
+point any MCP client at it:
+
+```json
+{"mcpServers": {"analog-agent-skills": {"command": "aask-mcp"}}}
+```
+
+Tools: `pn_to_jitter`, `spur_mask_check`, `adpll_fom` — same inputs and
+assumptions as the CLI, returned as structured JSON.
+
+## Tests
+
+```bash
+python -m unittest discover -s tests -v   # offline, stdlib only
+```
+
+## Status
+
+v0.1.0: CLI + MCP server + 3 checkers + Agent Skill, offline tests passing.
+MIT licensed.
