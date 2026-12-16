@@ -45,6 +45,10 @@ measurement conventions: [docs/examples/](docs/examples/README.md) —
 [spur mask](docs/examples/02-spur-mask.md) ·
 [FoM](docs/examples/03-fom.md)
 
+Handing a task to an AI agent? Start with the one-page
+[Agent Context Checklist](docs/agent-context-checklist.md) — boundaries,
+evidence, and three-layer acceptance.
+
 Anchored to the companion ADPLL model (fc=800 kHz, PM~73 deg, ~111 fs, spur -48.9 dBc):
 [ai4icer/adpll-modeling](https://github.com/ai4icer/adpll-modeling) ·
 DOI [10.5281/zenodo.25221871](https://doi.org/10.5281/zenodo.25221871)
