@@ -49,6 +49,13 @@ Handing a task to an AI agent? Start with the one-page
 [Agent Context Checklist](docs/agent-context-checklist.md) — boundaries,
 evidence, and three-layer acceptance.
 
+
+Building a private paper library your agent can search and distill
+skills from? See the [Literature Library Playbook](docs/literature-library/README.md)
+— summary mapping, multi-layer taxonomy, credibility ladder, and a
+worked fractional-order OTA skill. Method and templates only; your
+papers stay private.
+
 Anchored to the companion ADPLL model (fc=800 kHz, PM~73 deg, ~111 fs, spur -48.9 dBc):
 [ai4icer/adpll-modeling](https://github.com/ai4icer/adpll-modeling) ·
 DOI [10.5281/zenodo.25221871](https://doi.org/10.5281/zenodo.25221871)
