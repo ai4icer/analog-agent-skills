@@ -78,3 +78,24 @@ A batch with papers lacking summaries is ingested, not finished.
 
 Pilot one subject batch first (tens of papers), measure summary quality
 and retrieval with real questions, fix the format, then scale.
+
+## Distilled skills published from the library
+
+Method + behavioral validation only; NR = not reported, never estimated.
+L2 = literature + behavioral cross-validation; L1 = evidenced method,
+thresholds not transferable. Transistor/PVT/silicon = NR throughout.
+
+| Skill | Level | One-line takeaway |
+|---|---|---|
+| [Fractional-order operator / OTA](fractional-order-ota.md) | L2 | GBW ≥ 10×f_hi or the phase budget fails at any order |
+| [Tunable CPE / immittance](tunable-cpe-immittance.md) | L2 | Identify α by phase and slope; α drift while tuning must be measured |
+| [Passive RC synthesis](passive-rc-network-synthesis.md) | L2 | Foster residues all positive + ≤5% magnitude error gate |
+| [ADPLL DTC calibration](adpll-dtc-background-calibration.md) | L2 | Gain calibration cannot remove INL floor; integer boundary unproven locally |
+| [Miller compensation OTA](miller-compensation-ota.md) | L2 | Cc > 0.22·CL rule silently assumes gm2 >> gm1 |
+| [Fractional resonator / notch](fractional-resonator-notch.md) | L2 | f_maxZ and zero-reactance split 15% when α ≠ β |
+| [PLL FM demodulation](pll-fm-demodulation-linear-vco.md) | L2 | Kvco linearity first; BW ≥ 10×fm |
+| [2.4 GHz cross-technology interference](cross-technology-interference-24ghz.md) | L1 | Duty cycle often dominates distance; BLE thresholds NR |
+| [MOS-RC constant-phase element](mos-rc-constant-phase-element.md) | L2 | ≥4 sections for ≤3°; design band +1 decade each side |
+| [Fractional PLL stability](fractional-pll-stability.md) | L2 | μ ≤ 1.4 for PM ≥ 45°; GL memory M ≥ 200 |
+| [Fractional oscillator startup](fractional-oscillator-startup.md) | L2 | Smaller α raises gain threshold: K = 3 + 2·cos(απ/2) |
+| [Reconfigurable fractional filter](reconfigurable-fractional-filter.md) | L2 | α = 1.5 peaks +2.3 dB at ω0; ≥5 sections for 4 decades |
