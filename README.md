@@ -26,8 +26,10 @@ Sample verdict (actual output for `examples/pn_sample.csv`, trimmed):
                  "behavior-level, not silicon-measured"]}
 ```
 
-CSV inputs are two numeric columns; `#` comments and a text header row are
-skipped. Bad input exits with code 2 and a one-line error (no traceback).
+CSV inputs are exactly two numeric columns; `#` comments and a text header
+row are skipped. A half-numeric first row is bad data (not a header), and
+extra columns are rejected rather than silently ignored. Bad input exits
+with code 2 and a one-line error (no traceback).
 
 ## Checkers
 
@@ -73,7 +75,9 @@ point any MCP client at it:
 ```
 
 Tools: `pn_to_jitter`, `spur_mask_check`, `adpll_fom` — same inputs and
-assumptions as the CLI, returned as structured JSON.
+assumptions as the CLI, returned as structured JSON. Malformed requests
+(non-object request/params/arguments) get a JSON-RPC error response
+instead of crashing the server loop.
 
 ## Tests
 
