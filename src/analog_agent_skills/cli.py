@@ -7,13 +7,27 @@ def _read_csv(path):
     rows = []
     with open(path, newline="") as fh:
         for lineno, r in enumerate(csv.reader(fh), 1):
-            if not r or r[0].strip().startswith("#"):
+            cells = [c.strip() for c in r]
+            while cells and cells[-1] == "":
+                cells.pop()  # tolerate a trailing comma
+            if not cells or cells[0].startswith("#"):
                 continue
+            if len(cells) != 2:
+                raise ValueError(
+                    f"{path}:{lineno}: expected exactly two columns, got {len(cells)}")
             try:
-                rows.append((float(r[0]), float(r[1])))
-            except (ValueError, IndexError):
-                if not rows and any(c.isalpha() for c in ",".join(r)):
-                    continue  # header row
+                rows.append((float(cells[0]), float(cells[1])))
+            except ValueError:
+                # Header only when NEITHER cell is numeric; a half-numeric
+                # first row is bad data, not a header to silently drop.
+                def _numeric(c):
+                    try:
+                        float(c); return True
+                    except ValueError:
+                        return False
+                if not rows and not any(_numeric(c) for c in cells) \
+                        and any(c.isalpha() for c in ",".join(cells)):
+                    continue
                 raise ValueError(f"{path}:{lineno}: expected two numeric columns")
     if not rows:
         raise ValueError(f"{path}: no data rows")

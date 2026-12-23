@@ -30,7 +30,14 @@ TOOLS = [
 _FUNCS = {"pn_to_jitter": pn_to_jitter, "spur_mask_check": spur_mask_check, "adpll_fom": adpll_fom}
 
 def handle(req):
-    """One JSON-RPC request dict -> response dict (None for notifications)."""
+    """One JSON-RPC request dict -> response dict (None for notifications).
+
+    Malformed requests (non-object, non-object params/arguments) get a
+    JSON-RPC error response instead of crashing the stdio loop.
+    """
+    if not isinstance(req, dict):
+        return {"jsonrpc": "2.0", "id": None,
+                "error": {"code": -32600, "message": "invalid request: not an object"}}
     method, rid = req.get("method"), req.get("id")
     if rid is None:
         return None
@@ -45,12 +52,17 @@ def handle(req):
         return ok({"tools": TOOLS})
     if method == "tools/call":
         params = req.get("params") or {}
+        if not isinstance(params, dict):
+            return err(-32602, "invalid params: expected an object")
         fn = _FUNCS.get(params.get("name"))
         if fn is None:
             return err(-32602, f"unknown tool: {params.get('name')}")
+        arguments = params.get("arguments") or {}
+        if not isinstance(arguments, dict):
+            return err(-32602, "invalid arguments: expected an object")
         try:
-            out = fn(**(params.get("arguments") or {}))
-        except (TypeError, ValueError) as e:
+            out = fn(**arguments)
+        except (TypeError, ValueError, OverflowError) as e:
             return ok({"content": [{"type": "text", "text": f"error: {e}"}], "isError": True})
         return ok({"content": [{"type": "text", "text": json.dumps(out)}],
                    "structuredContent": out, "isError": False})
