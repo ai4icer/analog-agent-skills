@@ -66,5 +66,40 @@ class TestCheckers(unittest.TestCase):
         self.assertTrue(bad["result"]["isError"])
         self.assertIsNone(handle({"jsonrpc": "2.0", "method": "notifications/initialized"}))
 
+    def test_mcp_malformed_requests_do_not_crash(self):
+        # Non-object request / params / arguments used to raise
+        # AttributeError and kill the stdio server loop.
+        self.assertEqual(handle([1, 2])["error"]["code"], -32600)
+        self.assertEqual(handle("ping")["error"]["code"], -32600)
+        bad_params = handle({"jsonrpc": "2.0", "id": 5, "method": "tools/call",
+                             "params": [1]})
+        self.assertEqual(bad_params["error"]["code"], -32602)
+        bad_args = handle({"jsonrpc": "2.0", "id": 6, "method": "tools/call",
+                           "params": {"name": "adpll_fom", "arguments": [1]}})
+        self.assertEqual(bad_args["error"]["code"], -32602)
+        # Server still answers after the malformed requests.
+        self.assertEqual(handle({"jsonrpc": "2.0", "id": 7,
+                                 "method": "ping"})["result"], {})
+
+    def test_cli_csv_strictness(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d) / "x.csv"
+            # Half-numeric first row is bad data, not a header to drop.
+            p.write_text("10000,abc\n10000000,-120\n")
+            self.assertEqual(
+                cli_main(["pn2jitter", "--csv", str(p), "--carrier", "3.6e9"]), 2)
+            # Extra columns are rejected instead of silently ignored.
+            p.write_text("10000,-120,999\n10000000,-120,888\n")
+            self.assertEqual(
+                cli_main(["pn2jitter", "--csv", str(p), "--carrier", "3.6e9"]), 2)
+            # Header + trailing comma + blank line still work.
+            p.write_text("offset_hz,dbc_per_hz\n\n10000,-120,\n10000000,-120\n")
+            out = io.StringIO(); old = sys.stdout; sys.stdout = out
+            try:
+                rc = cli_main(["pn2jitter", "--csv", str(p), "--carrier", "3.6e9"])
+            finally:
+                sys.stdout = old
+            self.assertEqual(rc, 0)
+
 if __name__ == "__main__":
     unittest.main()
