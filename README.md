@@ -93,7 +93,14 @@ instead of crashing the server loop.
 python -m unittest discover -s tests -v   # offline, stdlib only
 ```
 
+## Related projects
+
+- [`ai4icer/ic-design-agent-skills`](https://github.com/ai4icer/ic-design-agent-skills) — 11 playbook-style `SKILL.md` guides for digital/analog/RF IC design, layout signoff, Virtuoso workflows, and research methodology. This repo is the deterministic counterpart: executable numeric checkers and evidence gates, not prose playbooks.
+- [`ai4icer/adpll-modeling`](https://github.com/ai4icer/adpll-modeling) — behavioral ADPLL models (TDC + digital loop filter + DCO) behind the FoM/jitter conventions used here.
+
 ## Status
 
-v0.1.0: CLI + MCP server + 3 checkers + Agent Skill, offline tests passing.
+CLI + MCP server + 3 numeric checkers (`pn_to_jitter`, `spur_mask_check`,
+`adpll_fom`) + claim-verification gate (`verify_claims`) + 2 Agent Skills
+(`skills/pll-check`, `skills/virtuoso-verify`), 22 offline tests passing.
 MIT licensed.
