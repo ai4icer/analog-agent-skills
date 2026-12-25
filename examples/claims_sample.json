@@ -1,0 +1,12 @@
+[
+  {"id": "signoff-local", "type": "signoff", "confidential": false,
+   "statement": "Rule-deck check passed locally with zero violations.",
+   "sources": [
+     {"id": "local-run", "tier": "L4_exec", "execution_env": "local"},
+     {"id": "probe", "tier": "L3_probe"}]},
+  {"id": "version-probed", "type": "version", "confidential": false,
+   "statement": "Function X is callable in the target release.",
+   "sources": [
+     {"id": "probe", "tier": "L3_probe"},
+     {"id": "manual", "tier": "L2_rag"}]}
+]

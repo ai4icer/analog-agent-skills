@@ -51,6 +51,14 @@ Handing a task to an AI agent? Start with the one-page
 [Agent Context Checklist](docs/agent-context-checklist.md) — boundaries,
 evidence, and three-layer acceptance.
 
+Using an AI agent service for Virtuoso/SKILL/Calibre work? Verify its
+claims against a tiered evidence ladder — manual retrieval, function
+probing, and sandbox/local execution — before trusting API, version, or
+signoff answers: [Virtuoso Agent Verification](docs/virtuoso-agent-verification/README.md),
+with a deterministic claim gate
+(`python -m analog_agent_skills.verify_claims examples/claims_sample.json`)
+and an agent skill at `skills/virtuoso-verify/SKILL.md`.
+
 
 Building a private paper library your agent can search and distill
 skills from? See the [Literature Library Playbook](docs/literature-library/README.md)
